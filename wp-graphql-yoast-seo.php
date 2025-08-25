@@ -350,7 +350,9 @@ add_action('graphql_init', function () {
             'schema' => [
                 'pageType' => $meta !== false && is_array($meta->schema_page_type) ? $meta->schema_page_type : [],
                 'articleType' =>
-                    $meta !== false && is_array($meta->schema_article_type) ? $meta->schema_article_type : [],
+                    $meta !== false && $meta->schema_article_type
+                        ? is_array($meta->schema_article_type) ? $meta->schema_article_type : [$meta->schema_article_type]
+                        : [],
                 'raw' => json_encode($schemaArray, JSON_UNESCAPED_SLASHES),
             ],
         ];
